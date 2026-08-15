@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daymark — a fast, friendly month planner for busy students.">
+  <title>Daymark — Your month, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daymark home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>daymark</span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="Search events" title="Search events">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button class="today-button" type="button">Today</button>
+        <button class="share-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.5-4.4M8.2 13.2l7.5 4.4"></path></svg>
+          Share
+        </button>
+        <button class="add-button" type="button"><span aria-hidden="true">+</span> Add event</button>
+        <div class="account-area">
+          <button class="avatar" type="button" aria-label="Open account menu">?</button>
+          <div class="account-menu" hidden>
+            <div class="account-summary"><strong>Guest</strong><small>Not signed in</small></div>
+            <button class="account-action" type="button">Log in or register</button>
+            <button class="logout-action" type="button" hidden>Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="shared-banner" hidden><span>View only</span> This schedule was shared with you. Private details may be disguised.</div>
+      <section class="hero" aria-labelledby="monthTitle">
+        <div>
+          <p class="eyebrow">MONTHLY PLANNER</p>
+          <div class="month-navigation">
+            <h1 id="monthTitle">August <span>2026</span></h1>
+            <div class="month-arrows">
+              <button class="icon-button prev-month" type="button" aria-label="Previous month">‹</button>
+              <button class="icon-button next-month" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <p class="month-summary">You have <strong id="eventCount">0 plans</strong> this month. Plenty of room to make it yours.</p>
+        </div>
+        <div class="view-tools">
+          <div class="search-box" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+            <input type="search" id="searchInput" placeholder="Find an event…" aria-label="Find an event">
+          </div>
+          <button class="tags-button" type="button"><span aria-hidden="true">#</span> Tags</button>
+          <button class="filter-button" type="button" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg>
+            Filter <span id="filterCount"></span>
+          </button>
+          <div class="filter-menu" hidden></div>
+        </div>
+      </section>
+
+      <section class="calendar-wrap" aria-label="Monthly calendar">
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <footer class="calendar-footer">
+        <p><span class="tip-icon">✦</span> Tip: drag any event to move it to another day.</p>
+        <div class="legend" id="legend"></div>
+      </footer>
+
+      <aside class="tag-panel" hidden aria-label="Tag organizer">
+        <div class="tag-panel-head">
+          <div><p class="eyebrow">ORGANIZE</p><h2>Your tags</h2></div>
+          <button class="tag-panel-close" type="button" aria-label="Close tags">×</button>
+        </div>
+        <p class="tag-help">Drag a tag onto any event to label it. Click a tag to filter your month.</p>
+        <form id="tagForm">
+          <input id="tagName" maxlength="20" placeholder="New tag name" aria-label="New tag name" required>
+          <input id="tagColor" type="color" value="#7d6fc2" aria-label="Tag color">
+          <button type="submit" aria-label="Add tag">+</button>
+        </form>
+        <div class="tag-list" id="tagList"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="eventModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">QUICK PLAN</p>
+      <h2 id="modalTitle">Add something</h2>
+      <p class="modal-subtitle">Just the essentials. You can always change it later.</p>
+      <form id="eventForm">
+        <input type="hidden" id="eventId">
+        <label for="eventName">What’s happening?</label>
+        <input id="eventName" type="text" maxlength="55" placeholder="e.g. Chemistry study group" required autocomplete="off">
+        <div class="form-row">
+          <div>
+            <label for="eventDate">Date</label>
+            <input id="eventDate" type="date" required>
+          </div>
+          <div>
+            <label for="eventTime">Time <span>(optional)</span></label>
+            <input id="eventTime" type="time">
+          </div>
+        </div>
+        <fieldset>
+          <legend>What kind of plan?</legend>
+          <div class="category-options" id="categoryOptions"></div>
+        </fieldset>
+        <fieldset class="event-tags-field">
+          <legend>Add tags <span>(optional)</span></legend>
+          <div class="event-tag-options" id="eventTagOptions"></div>
+        </fieldset>
+        <div class="form-actions">
+          <button class="delete-button" type="button" hidden>Delete</button>
+          <span class="action-spacer"></span>
+          <button class="cancel-button" type="button">Cancel</button>
+          <button class="save-button" type="submit">Add to month</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="auth-close modal-close" type="button" aria-label="Close">×</button>
+      <div class="auth-mark brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 id="authTitle">Welcome to Daymark</h2>
+      <p class="modal-subtitle">Your plans stay private on this device.</p>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-mode="login">Log in</button>
+        <button type="button" class="auth-tab" data-mode="register">Create account</button>
+      </div>
+      <form id="authForm">
+        <div class="register-name" hidden><label for="authName">Your name</label><input id="authName" type="text" autocomplete="name" placeholder="Jamie Doe"></div>
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" minlength="4" autocomplete="current-password" placeholder="At least 4 characters" required>
+        <p class="auth-error" role="alert"></p>
+        <button class="save-button auth-submit" type="submit">Log in</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="shareModal" hidden>
+    <section class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="share-close modal-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">PRIVATE SHARING</p>
+      <h2 id="shareTitle">Choose what they see</h2>
+      <p class="modal-subtitle">Set the privacy for each event in this month. Your account and other months are never included.</p>
+      <div class="privacy-key">
+        <span><i class="privacy-dot show"></i><strong>Show</strong> full details</span>
+        <span><i class="privacy-dot disguise"></i><strong>Disguise</strong> as “Personal”</span>
+        <span><i class="privacy-dot hide"></i><strong>Hide</strong> completely</span>
+      </div>
+      <div class="bulk-privacy">
+        <span>Set all events:</span>
+        <button class="share-all" type="button">Share all</button>
+        <button class="disguise-all" type="button">Disguise all</button>
+        <button class="hide-all" type="button">Hide all</button>
+      </div>
+      <div class="share-event-list" id="shareEventList"></div>
+      <div class="share-empty" hidden>No events in this month to share.</div>
+      <div class="share-result" hidden>
+        <label for="shareUrl">Your read-only link</label>
+        <div><input id="shareUrl" readonly><button class="copy-link" type="button">Copy</button></div>
+        <small>The choices are stored inside this link. Anyone with it can view the included details.</small>
+      </div>
+      <div class="form-actions share-actions">
+        <button class="cancel-share cancel-button" type="button">Cancel</button>
+        <span class="action-spacer"></span>
+        <button class="create-link save-button" type="button">Create share link</button>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
