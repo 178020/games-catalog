@@ -13,9 +13,10 @@
     <button class="brand" data-home aria-label="Arcadia home"><span class="brand-cube">A</span><span>ARCADIA</span></button>
     <nav aria-label="Main navigation">
       <button class="nav-link active" data-home>Games</button>
+      <button class="nav-link" id="shopButton">Shop</button>
       <button class="nav-link" id="randomGame">Surprise me</button>
     </nav>
-    <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">SOUND <span>ON</span></button>
+    <div class="header-actions"><div class="coin-wallet" aria-label="Arcade coins"><span>●</span><strong id="coinBalance">0</strong></div><button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">SOUND <span>ON</span></button></div>
   </header>
 
   <main>
@@ -29,6 +30,13 @@
           <button class="game-card yellow" data-game="snake"><div class="card-art snake-card"><div class="snake-art"><i></i><i></i><i></i><i></i><i></i></div><div class="apple-art"></div><span class="play-badge">▶</span></div><div class="card-info"><span><strong>NEON SNAKE</strong><small>Classic · Reflex</small></span><b>03</b></div></button>
         </div>
       </section>
+    </section>
+
+    <section class="shop-view" id="shopView" hidden aria-labelledby="shopTitle">
+      <button class="back-button" id="shopBackButton">← ALL GAMES</button>
+      <div class="shop-hero"><div><p class="kicker">Arcadia shop</p><h1 id="shopTitle">Make it yours</h1><p>Play games to earn coins, then unlock a new look for the arcade.</p></div><div class="shop-balance"><small>YOUR BALANCE</small><strong><span>●</span> <b id="shopCoinBalance">0</b></strong></div></div>
+      <div class="shop-grid" id="shopGrid"></div>
+      <p class="shop-note" id="shopMessage" role="status" aria-live="polite"></p>
     </section>
 
     <section class="game-view" id="gameView" hidden>
